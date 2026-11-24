@@ -1,11 +1,11 @@
-# ARTIST UI response contract · 2026-11-11
+# ARTIST UI response contract · 2026-11-24 · v1.3
 
 **Purpose:** Prevent repeated Artist-chat presentation failures. This is a response-authoring protocol, **not** a GitHub Actions workflow, UI rendering engine or image generator. The repo cannot enforce or remotely repair ChatGPT's client renderer.
 
 ## Non-negotiable response structure
 
 1. **Artist is masculine:** use “Художник”, “подготовил”, “проверил”. “Художница” and “Уборщица” refer to a different role.
-2. **Avatar is separate:** render the canonical Artist avatar using a standalone Markdown image line. Do **not** enclose the avatar in an info box or use a box as an image frame. Do not substitute an unrelated generated image.
+2. **Avatar is mandatory before EVERY narrative block:** in ordinary Chat, place the existing canonical Artist PNG as a standalone Markdown image immediately above each separate narrative text panel, using the pinned GitHub Raw URL in the example below. Do not omit the actual image during technical reports, long answers, recovery or task transitions. Never substitute an emoji, link, file card or an unrelated image. The avatar is outside the text panel, with no added frame or crop. For Work only, an alternative embedded presentation is acceptable if actually supported and user-verified; do not carry a Work-only method into ordinary Chat. Do not download, materialize, reupload, generate, modify or duplicate the original just to display it.
 3. **Actual ICON-LED text info boxes:** put the avatar OUTSIDE all containers; then render at least one separately closed `<box border radius="xl" padding={3} gap={2}> ... </box>` with visible textual goal/progress/next action. Every such card must feature a meaningful **visible icon** next to its title (`<icon name="target" .../>`, `<icon name="list-todo" .../>`, etc.; an emoji fallback is also acceptable). A title, HR, styled prose, or the avatar image frame alone is NOT an info box. Avoid raw HTML.
 4. **Real controls, not labels:** every Artist workflow response ends with a **real** interactive action, not Markdown bullets, pseudo-buttons or square-bracket text. For choices use `<radio-group>` / `<radio>`; include an **always-present, optional-to-fill** `<textarea>` for comments and a `<button onClick={...}>` with a synchronous `GenUI.issueNewTurn(...)` call. A single real continuation button with a comment field is appropriate when no legitimate decision exists.
 5. **State must be wired:** declare `DIL.useState` in unconditional top-level `{@body ...}` directives, bind `value` and `onChange` for every input, and have the action submit both the selected option and the comment. The button must not be inert.
@@ -28,7 +28,7 @@
 6. **Avoid redundant choice loops**: if the user expressly says “continue to scene #4”, do the task or explain its real blocker instead of asking which scene again. A button remains available for the next meaningful action, with comments.
 7. **No claim of technical enforcement**: these are authoring rules only. GitHub README/workflows and Google Docs cannot modify ChatGPT rendering or survive all client/server interruptions as a guaranteed behavior. If an interrupted message itself cannot render, the next answer must recover.
 
-**Pre-send recovery check:** verify live-component validity for *this answer*: avatar outside boxes; **separate** icon-led narrative box with italic motion and masculine Artist dialogue; icon-led status/goal box; at least one **real functional button**; controlled free-text comment; meaningful choice includes APPROVE if there is a pending candidate; legitimate callback calling `GenUI.issueNewTurn` with choice and comment. All component tags close correctly; no Markdown list/pseudo-controls used as UI.
+**Pre-send recovery check (applies to every narrative answer, not only recovery):** verify that each narrative text panel has its own visible canonical PNG immediately above it in this answer, outside the panel. A role name or palette emoji is not the avatar. Check the entire answer, including its opening and closing narrative. Verify: **separate** icon-led narrative box with italic motion and masculine Artist dialogue; icon-led status/goal box; at least one **real functional button**; controlled free-text comment; meaningful choice includes APPROVE if there is a pending candidate; legitimate callback calling `GenUI.issueNewTurn` with choice and comment. All component tags close correctly; no Markdown list/pseudo-controls used as UI.
 
 ## Copyable live-response layout (source example only)
 
@@ -79,7 +79,7 @@ The following snippet is a *template*. It is inert inside this Markdown file. Wh
 
 ## Before-sending checklist
 
-- Avatar standalone and **outside** all info containers.
+- Each narrative panel has the canonical pinned PNG immediately before it, standalone and **outside** all info containers; do not rely on the previous answer or a tool preview. Distinguish omission from a verified client rendering failure; do not claim visual acceptance until the user confirms it.
 - At least one icon-led bordered textual info box, **not** only an image.
 - A **separate** icon-led bordered Artist narrative box with italic action and masculine direct speech.
 - Working real UI control with callback; no surrogate `[Button]` text.
